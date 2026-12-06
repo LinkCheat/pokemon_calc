@@ -53,7 +53,9 @@ class PyroBallTests(unittest.TestCase):
 
     def test_burn_chance_failure_does_not_affect_target_status(self):
         with patch("moves.fire.physical.pyro_ball.random.random", return_value=0.1):
-            result = self.move.apply_effect(self.attacker, self.defender, damage_dealt=10)
+            result = self.move.apply_effect(
+                self.attacker, self.defender, damage_dealt=10
+            )
 
         self.assertFalse(result["applied"])
         self.assertEqual(result["reason"], "chance_failed")
@@ -78,7 +80,9 @@ class PyroBallTests(unittest.TestCase):
         self.defender.status_condition = STATUS_CONDITION.POISON
 
         with patch("moves.fire.physical.pyro_ball.random.random") as roll:
-            result = self.move.apply_effect(self.attacker, self.defender, damage_dealt=10)
+            result = self.move.apply_effect(
+                self.attacker, self.defender, damage_dealt=10
+            )
 
         self.assertFalse(result["applied"])
         self.assertEqual(result["reason"], "already_statused")

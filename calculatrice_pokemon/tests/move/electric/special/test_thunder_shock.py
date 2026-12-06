@@ -60,9 +60,7 @@ class ThunderShockTests(unittest.TestCase):
     def test_electric_type_target_is_immune_to_paralysis(self):
         electric_target = Pokemon("Pikachu")
 
-        with patch(
-            "moves.electric.special.thunder_shock.random.random"
-        ) as roll:
+        with patch("moves.electric.special.thunder_shock.random.random") as roll:
             result = self.move.effect(self.attacker, electric_target)
 
         self.assertFalse(result["applied"])
@@ -73,9 +71,7 @@ class ThunderShockTests(unittest.TestCase):
     def test_existing_status_is_not_replaced(self):
         self.defender.status_condition = STATUS_CONDITION.POISON
 
-        with patch(
-            "moves.electric.special.thunder_shock.random.random"
-        ) as roll:
+        with patch("moves.electric.special.thunder_shock.random.random") as roll:
             result = self.move.effect(self.attacker, self.defender)
 
         self.assertFalse(result["applied"])

@@ -4,12 +4,8 @@ from enums.type import Type
 
 
 class TypeChart(Enum):
-    NORMAL = {
-        Type.ROCK: 0.5, 
-        Type.STEEL: 0.5, 
-        Type.GHOST: 0.0
-    }
-    
+    NORMAL = {Type.ROCK: 0.5, Type.STEEL: 0.5, Type.GHOST: 0.0}
+
     FIRE = {
         Type.GRASS: 2.0,
         Type.ICE: 2.0,

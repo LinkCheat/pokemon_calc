@@ -35,7 +35,9 @@ class LeafTornadoTests(unittest.TestCase):
         with (
             patch.object(self.battle_field, "attack_hits", return_value=True),
             patch.object(self.battle_field, "calculate_damage", return_value=10),
-            patch("moves.grass.special.leaf_tornado.random.random", return_value=0.499999),
+            patch(
+                "moves.grass.special.leaf_tornado.random.random", return_value=0.499999
+            ),
         ):
             result = self.battle_field.resolve_move("player", self.move)
 

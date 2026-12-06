@@ -14,9 +14,6 @@ except ModuleNotFoundError:
     from calculatrice_pokemon.enums.status_condition import STATUS_CONDITION
 
 
-
-
-
 class Moves(ABC):
     def __init__(
         self,
@@ -27,7 +24,6 @@ class Moves(ABC):
         accuracy: int = 100,
         priority: int = 0,
         max_pp: int = 35,
-
         contact: bool = False,
         powder: bool = False,
         grass_type_immune: bool = False,
@@ -41,7 +37,9 @@ class Moves(ABC):
             ValueError: If ``max_pp`` is less than one.
         """
         if max_pp < 1:
-            raise ValueError("Les PP maximum d'une attaque doivent être supérieurs à zéro.")
+            raise ValueError(
+                "Les PP maximum d'une attaque doivent être supérieurs à zéro."
+            )
 
         self.name = name
         self.type = move_type
@@ -96,9 +94,7 @@ class Moves(ABC):
 
     def apply_field_effect(self, user, field):
         """Apply this move's effect to the battle field when supported."""
-        raise NotImplementedError(
-            f"{self.name} does not implement a field effect."
-        )
+        raise NotImplementedError(f"{self.name} does not implement a field effect.")
 
     def use(self, user, target):
         """Consume one PP and apply the move's effect to its target."""
@@ -108,7 +104,9 @@ class Moves(ABC):
     def consume_pp(self):
         """Spend one PP, raising ValueError if the move has no PP remaining."""
         if self.pp <= 0:
-            raise ValueError(f"{self.name} n'a plus de PP et ne peut pas être utilisée.")
+            raise ValueError(
+                f"{self.name} n'a plus de PP et ne peut pas être utilisée."
+            )
 
         self.pp -= 1
 
@@ -146,7 +144,7 @@ class Moves(ABC):
 
     def get_protection_success_chance(self, protection_streak):
         """Return the success chance for a consecutive protection attempt."""
-        return 1 / (2 ** protection_streak)
+        return 1 / (2**protection_streak)
 
     def apply_protection_contact_effect(self, attacker, protected_user, move):
         """Apply any effect this protection has against a direct attack."""

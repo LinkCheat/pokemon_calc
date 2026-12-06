@@ -38,7 +38,9 @@ class FlareBlitzTests(unittest.TestCase):
         with (
             patch.object(self.battle_field, "attack_hits", return_value=True),
             patch.object(self.battle_field, "calculate_damage", return_value=20),
-            patch("moves.fire.physical.flare_blitz.random.random", return_value=0.099999),
+            patch(
+                "moves.fire.physical.flare_blitz.random.random", return_value=0.099999
+            ),
         ):
             result = self.battle_field.resolve_move("player", self.move)
 
@@ -81,7 +83,9 @@ class FlareBlitzTests(unittest.TestCase):
 
     def test_burn_chance_failure_does_not_affect_target_status(self):
         with patch("moves.fire.physical.flare_blitz.random.random", return_value=0.1):
-            result = self.move.apply_effect(self.attacker, self.defender, damage_dealt=10)
+            result = self.move.apply_effect(
+                self.attacker, self.defender, damage_dealt=10
+            )
 
         self.assertFalse(result["applied"])
         self.assertEqual(result["reason"], "chance_failed")

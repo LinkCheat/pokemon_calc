@@ -51,6 +51,4 @@ class Incinerate(Moves):
         """Get a readable item name from strings, enums, or item objects."""
         if isinstance(item, str):
             return item
-        return str(
-            getattr(item, "name", getattr(item, "value", item))
-        )
+        return str(getattr(item, "name", getattr(item, "value", item)))

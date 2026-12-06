@@ -1,13 +1,11 @@
 import random
 
 try:
-    from enums.ability import Ability
     from enums.move_category import MoveCategory
     from enums.status_condition import STATUS_CONDITION
     from enums.type import Type
     from moves.move import Moves
 except ModuleNotFoundError:
-    from calculatrice_pokemon.enums.ability import Ability
     from calculatrice_pokemon.enums.move_category import MoveCategory
     from calculatrice_pokemon.enums.status_condition import STATUS_CONDITION
     from calculatrice_pokemon.enums.type import Type

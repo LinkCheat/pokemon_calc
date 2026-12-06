@@ -60,7 +60,9 @@ class AppleAcidTests(unittest.TestCase):
 
     def test_special_category_uses_special_attack_and_special_defense(self):
         with (
-            patch.object(self.battle_field, "calculate_damage_modifiers", return_value=1.0),
+            patch.object(
+                self.battle_field, "calculate_damage_modifiers", return_value=1.0
+            ),
             patch.object(self.attacker, "calculateStats"),
             patch.object(self.defender, "calculateStats"),
         ):

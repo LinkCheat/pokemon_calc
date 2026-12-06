@@ -35,12 +35,14 @@ class Growth(Moves):
             current_stage = user.stat_modifiers[stat]
             stages_applied = min(stages, 6 - current_stage)
             user.stat_modifiers[stat] = current_stage + stages_applied
-            changes.append({
-                "stat": stat,
-                "stages": stages_applied,
-                "applied": stages_applied > 0,
-                "recipient": "user",
-            })
+            changes.append(
+                {
+                    "stat": stat,
+                    "stages": stages_applied,
+                    "applied": stages_applied > 0,
+                    "recipient": "user",
+                }
+            )
 
         return {
             "name": self.name,

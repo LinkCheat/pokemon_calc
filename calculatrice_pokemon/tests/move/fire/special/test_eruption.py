@@ -55,7 +55,9 @@ class EruptionTests(unittest.TestCase):
     def test_damage_calculation_uses_power_scaled_by_current_hp(self):
         self.attacker.current_hp = self.attacker.max_hp // 2
 
-        with patch.object(self.battle_field, "calculate_damage_modifiers", return_value=1.0):
+        with patch.object(
+            self.battle_field, "calculate_damage_modifiers", return_value=1.0
+        ):
             damage = self.battle_field.calculate_damage(
                 self.attacker,
                 self.defender,

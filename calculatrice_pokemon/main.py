@@ -1,4 +1,3 @@
-
 try:
     from enums.nature import Nature
     from enums.status_condition import STATUS_CONDITION
@@ -94,7 +93,10 @@ def input_player_action(battle_field, forced_switch=False):
             and Type.GHOST not in active_pokemon.type
         ):
             availability = " - enraciné, switch impossible"
-        elif active_pokemon.current_hp > 0 and active_pokemon.snap_trap_turns_remaining > 0:
+        elif (
+            active_pokemon.current_hp > 0
+            and active_pokemon.snap_trap_turns_remaining > 0
+        ):
             availability = " - piégé, switch impossible"
         else:
             valid_indexes.add(action_index)
@@ -104,7 +106,9 @@ def input_player_action(battle_field, forced_switch=False):
     if not valid_indexes:
         if forced_switch:
             raise ValueError("Aucun Pokémon vivant ne peut remplacer le Pokémon K.O.")
-        raise ValueError("Aucune action utilisable n'est disponible pour le Pokémon actif.")
+        raise ValueError(
+            "Aucune action utilisable n'est disponible pour le Pokémon actif."
+        )
 
     while True:
         user_input = input("Choisissez l'index de votre action (q pour quitter) : ")
@@ -128,9 +132,11 @@ def input_player_action(battle_field, forced_switch=False):
                     )
 
                 while True:
-                    move_input = input(
-                        "Choisissez l'index de l'attaque (q pour revenir) : "
-                    ).strip().lower()
+                    move_input = (
+                        input("Choisissez l'index de l'attaque (q pour revenir) : ")
+                        .strip()
+                        .lower()
+                    )
                     if move_input == "q":
                         break
                     try:
@@ -153,10 +159,7 @@ def _display_action_result(battle_field, action, result):
         return
 
     if action.get("mega_evolve"):
-        print(
-            f"{action['pokemon'].name} méga-évolue en "
-            f"{action['pokemon'].form} !"
-        )
+        print(f"{action['pokemon'].name} méga-évolue en " f"{action['pokemon'].form} !")
 
     for item_healing in result.get("item_healing", []):
         pokemon = item_healing["pokemon"]
@@ -168,20 +171,15 @@ def _display_action_result(battle_field, action, result):
 
     if action["type"] == "leech_seed_residual":
         print(
-            f"Vampigraine retire {result['drained']} PV à "
-            f"{action['pokemon'].name}."
+            f"Vampigraine retire {result['drained']} PV à " f"{action['pokemon'].name}."
         )
         if result["healed"]:
-            print(
-                f"{result['recipient_name']} récupère "
-                f"{result['healed']} PV."
-            )
+            print(f"{result['recipient_name']} récupère " f"{result['healed']} PV.")
         return
 
     if action["type"] == "snap_trap_residual":
         print(
-            f"Troquenard retire {result['damage']} PV à "
-            f"{action['pokemon'].name}."
+            f"Troquenard retire {result['damage']} PV à " f"{action['pokemon'].name}."
         )
         if result["turns_remaining"] == 0:
             print(f"{action['pokemon'].name} n'est plus piégé.")
@@ -191,7 +189,9 @@ def _display_action_result(battle_field, action, result):
 
     if action["type"] == "syrup_bomb_residual":
         if result["applied"]:
-            print(f"La Vitesse de {action['pokemon'].name} baisse d'un cran (Sirotage).")
+            print(
+                f"La Vitesse de {action['pokemon'].name} baisse d'un cran (Sirotage)."
+            )
         else:
             print(f"La Vitesse de {action['pokemon'].name} ne peut plus baisser.")
         if result["turns_remaining"] == 0:
@@ -199,10 +199,7 @@ def _display_action_result(battle_field, action, result):
         return
 
     if action["type"] == "ingrain_residual":
-        print(
-            f"Racines restaure {result['healed']} PV à "
-            f"{action['pokemon'].name}."
-        )
+        print(f"Racines restaure {result['healed']} PV à " f"{action['pokemon'].name}.")
         return
 
     if action["type"] == "grassy_terrain_residual":
@@ -213,7 +210,9 @@ def _display_action_result(battle_field, action, result):
         return
 
     if result.get("charging"):
-        print(f"{action['pokemon'].name} concentre la lumière pour {action['move'].name}.")
+        print(
+            f"{action['pokemon'].name} concentre la lumière pour {action['move'].name}."
+        )
         return
 
     target_side = "opponent" if action["side"] == "player" else "player"
@@ -273,7 +272,9 @@ def _display_action_result(battle_field, action, result):
             else:
                 print(f"{action['pokemon'].name} ne récupère aucun PV.")
             if effect["cured"]:
-                print(f"Les altérations de statut de {action['pokemon'].name} sont soignées.")
+                print(
+                    f"Les altérations de statut de {action['pokemon'].name} sont soignées."
+                )
         elif effect and effect.get("condition") == "synthesis":
             if effect["healed"]:
                 print(
@@ -380,12 +381,11 @@ def _display_action_result(battle_field, action, result):
                         if stat_change.get("recipient") == "user"
                         else "baisser"
                     )
-                    print(f"{stat_name} de {recipient.name} ne peut pas {limit} davantage.")
+                    print(
+                        f"{stat_name} de {recipient.name} ne peut pas {limit} davantage."
+                    )
             if effect and "healed" in effect:
-                print(
-                    f"{action['pokemon'].name} récupère "
-                    f"{effect['healed']} PV."
-                )
+                print(f"{action['pokemon'].name} récupère " f"{effect['healed']} PV.")
             if effect and "recoil" in effect:
                 print(
                     f"{action['pokemon'].name} perd "
@@ -405,16 +405,16 @@ def _display_action_result(battle_field, action, result):
             if effect and effect.get("flinched"):
                 print(f"{target_pokemon.name} est apeuré.")
             elif effect and effect.get("reason") == "target_already_acted":
-                print(
-                    f"{target_pokemon.name} a déjà agi et ne peut pas être apeuré."
-                )
+                print(f"{target_pokemon.name} a déjà agi et ne peut pas être apeuré.")
             if effect and effect.get("condition") == "leech_seed":
                 if effect["applied"]:
                     print(f"{target_pokemon.name} est couvert par Vampigraine.")
                 elif effect["reason"] == "already_seeded":
                     print(f"{target_pokemon.name} est déjà couvert par Vampigraine.")
                 elif effect["reason"] == "target_fainted":
-                    print(f"{target_pokemon.name} est K.O. et ne peut pas être couvert par Vampigraine.")
+                    print(
+                        f"{target_pokemon.name} est K.O. et ne peut pas être couvert par Vampigraine."
+                    )
             if effect and effect.get("condition") == "snap_trap":
                 if effect["applied"]:
                     print(
@@ -431,7 +431,9 @@ def _display_action_result(battle_field, action, result):
                         f"des {effect['turns']} prochains tours."
                     )
                 elif effect["reason"] == "target_fainted":
-                    print(f"{target_pokemon.name} est K.O. et n'est pas affecté par le sirop.")
+                    print(
+                        f"{target_pokemon.name} est K.O. et n'est pas affecté par le sirop."
+                    )
 
     if result.get("lock_effect", {}).get("condition") == "confusion":
         turns = result["lock_effect"]["turns"]
@@ -506,10 +508,14 @@ def main():
 
     battle_field.initialize_battle()
 
-    print(f"Player's Pokemon: {player_pokemon.name}, Type: {player_pokemon.type}, Stats: {player_pokemon.stats}")
-    print(f"Opponent's Pokemon: {opponent_pokemon.name}, Type: {opponent_pokemon.type}, Stats: {opponent_pokemon.stats}")
+    print(
+        f"Player's Pokemon: {player_pokemon.name}, Type: {player_pokemon.type}, Stats: {player_pokemon.stats}"
+    )
+    print(
+        f"Opponent's Pokemon: {opponent_pokemon.name}, Type: {opponent_pokemon.type}, Stats: {opponent_pokemon.stats}"
+    )
 
-    #Un pokémon a 4 attaques maximum, on les ajoute ici pour le test
+    # Un pokémon a 4 attaques maximum, on les ajoute ici pour le test
     player_pokemon.add_move(Tackle())
     player_pokemon.add_move(Spore())
     player_pokemon.add_move(BulletSeed())
@@ -547,7 +553,9 @@ def main():
     print(f"Attaque donnée : {attack.name} ({attack.pp}/{attack.max_pp} PP)")
     print(f"Type de l'attaque : {attack.type}")
     print(f"Catégorie de l'attaque : {attack.category}")
-    print(f"L'attaque est bien une instance de Moves : {isinstance(attack, move.Moves)}")
+    print(
+        f"L'attaque est bien une instance de Moves : {isinstance(attack, move.Moves)}"
+    )
 
     while True:
         print(f"\nTour {battle_field.turn_number + 1}")
@@ -573,6 +581,7 @@ def main():
         _replace_fainted_pokemon(battle_field, "player")
         _replace_fainted_pokemon(battle_field, "opponent")
         print(f"Fin du tour {battle_field.turn_number}.")
+
 
 if __name__ == "__main__":
     main()

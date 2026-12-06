@@ -40,7 +40,9 @@ class AromatherapyTests(unittest.TestCase):
         self.bench_pokemon.sleep_turns_remaining = 2
         self.opponent.status_condition = STATUS_CONDITION.BURN
 
-        with patch.object(self.battle_field, "attack_hits", wraps=self.battle_field.attack_hits) as hit_check:
+        with patch.object(
+            self.battle_field, "attack_hits", wraps=self.battle_field.attack_hits
+        ) as hit_check:
             result = self.battle_field.resolve_move("player", self.move)
 
         self.assertTrue(result["hit"])

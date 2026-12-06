@@ -41,7 +41,11 @@ class BurnUpTests(unittest.TestCase):
         self.assertNotIn(Type.FIRE, self.attacker.type)
         self.assertEqual(
             self.attacker.type,
-            [pokemon_type for pokemon_type in original_types if pokemon_type is not Type.FIRE],
+            [
+                pokemon_type
+                for pokemon_type in original_types
+                if pokemon_type is not Type.FIRE
+            ],
         )
         self.assertEqual(self.move.pp, 4)
 

@@ -13,7 +13,9 @@ from tests.helpers.terrain_assertions import assert_grassy_terrain_active
 
 
 class GrassyTerrainMechanicsTests(unittest.TestCase):
-    def test_end_of_turn_heals_grounded_active_pokemon_and_expires_after_five_turns(self):
+    def test_end_of_turn_heals_grounded_active_pokemon_and_expires_after_five_turns(
+        self,
+    ):
         battle_field = Field()
         user = Pokemon("Bulbasaur")
         opponent = Pokemon("Eevee")

@@ -35,7 +35,9 @@ class EnergyBallTests(unittest.TestCase):
         with (
             patch.object(self.battle_field, "attack_hits", return_value=True),
             patch.object(self.battle_field, "calculate_damage", return_value=10),
-            patch("moves.grass.special.energy_ball.random.random", return_value=0.099999),
+            patch(
+                "moves.grass.special.energy_ball.random.random", return_value=0.099999
+            ),
         ):
             result = self.battle_field.resolve_move("player", self.move)
 

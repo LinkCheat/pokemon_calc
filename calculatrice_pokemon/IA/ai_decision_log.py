@@ -1,7 +1,6 @@
 from datetime import datetime
 from pathlib import Path
 
-
 LOG_FILE = Path(__file__).with_name("ai_decisions.log")
 
 
@@ -12,11 +11,7 @@ def clear_log():
 
 def _describe_action(battle_field, side, action_index):
     """Return a readable move or switch description for an action index."""
-    team = (
-        battle_field.player_team
-        if side == "player"
-        else battle_field.opponent_team
-    )
+    team = battle_field.player_team if side == "player" else battle_field.opponent_team
     active_pokemon = (
         battle_field.player_active_pokemon
         if side == "player"
@@ -29,10 +24,7 @@ def _describe_action(battle_field, side, action_index):
         < battle_field.MEGA_ACTION_OFFSET + 4
     ):
         move_index = action_index - battle_field.MEGA_ACTION_OFFSET
-        return (
-            f"Méga-évolution + attaque "
-            f"{active_pokemon.moves[move_index].name}"
-        )
+        return f"Méga-évolution + attaque " f"{active_pokemon.moves[move_index].name}"
 
     if 0 <= action_index < 4:
         selected_move = (
@@ -71,14 +63,16 @@ def write_decision_log(
             f" : {response['score']:+.3f}"
         )
 
-    lines.extend((
-        f"Joueur prévu : "
-        f"{_describe_action(battle_field, 'player', predicted_player_action)}",
-        f"Choisie : "
-        f"{_describe_action(battle_field, 'opponent', selected_opponent_action)} "
-        f"({predicted_score:+.3f})",
-        "",
-    ))
+    lines.extend(
+        (
+            f"Joueur prévu : "
+            f"{_describe_action(battle_field, 'player', predicted_player_action)}",
+            f"Choisie : "
+            f"{_describe_action(battle_field, 'opponent', selected_opponent_action)} "
+            f"({predicted_score:+.3f})",
+            "",
+        )
+    )
 
     with LOG_FILE.open("a", encoding="utf-8") as log_file:
         log_file.write("\n".join(lines))

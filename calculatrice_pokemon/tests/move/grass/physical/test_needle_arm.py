@@ -45,8 +45,12 @@ class NeedleArmTests(unittest.TestCase):
         ):
             results = self.battle_field.resolve_turn(0, 0)
 
-        player_result = next(item["result"] for item in results if item["action"]["side"] == "player")
-        opponent_result = next(item["result"] for item in results if item["action"]["side"] == "opponent")
+        player_result = next(
+            item["result"] for item in results if item["action"]["side"] == "player"
+        )
+        opponent_result = next(
+            item["result"] for item in results if item["action"]["side"] == "opponent"
+        )
         self.assertTrue(player_result["effect"]["flinched"])
         self.assertTrue(opponent_result["unable_to_act"])
         self.assertTrue(opponent_result["flinched"])
@@ -61,12 +65,18 @@ class NeedleArmTests(unittest.TestCase):
             patch.object(Pokemon, "calculateStats"),
             patch.object(self.battle_field, "attack_hits", return_value=True),
             patch.object(self.battle_field, "calculate_damage", return_value=10),
-            patch("moves.grass.physical.needle_arm.random.random", return_value=0.1) as roll,
+            patch(
+                "moves.grass.physical.needle_arm.random.random", return_value=0.1
+            ) as roll,
         ):
             results = self.battle_field.resolve_turn(0, 0)
 
-        player_result = next(item["result"] for item in results if item["action"]["side"] == "player")
-        opponent_result = next(item["result"] for item in results if item["action"]["side"] == "opponent")
+        player_result = next(
+            item["result"] for item in results if item["action"]["side"] == "player"
+        )
+        opponent_result = next(
+            item["result"] for item in results if item["action"]["side"] == "opponent"
+        )
         self.assertEqual(opponent_result["damage"], 10)
         self.assertFalse(player_result["effect"]["applied"])
         self.assertEqual(player_result["effect"]["reason"], "target_already_acted")

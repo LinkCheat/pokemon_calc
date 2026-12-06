@@ -30,7 +30,9 @@ class IntimidationTests(unittest.TestCase):
         self.assertEqual(opponent.stat_modifiers["attack"], 1)
         self.assertEqual(reserve.stat_modifiers["attack"], 1)
 
-    def test_intimidation_activates_when_holder_switches_in_and_respects_stage_limit(self):
+    def test_intimidation_activates_when_holder_switches_in_and_respects_stage_limit(
+        self,
+    ):
         battle_field = Field()
         outgoing_pokemon = Pokemon("Bulbasaur")
         intimidator = Pokemon("Arcanine")

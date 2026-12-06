@@ -42,7 +42,9 @@ class GrowthTests(unittest.TestCase):
             [change["stages"] for change in result["effect"]["stat_changes"]],
             [1, 1],
         )
-        self.assertTrue(all(change["applied"] for change in result["effect"]["stat_changes"]))
+        self.assertTrue(
+            all(change["applied"] for change in result["effect"]["stat_changes"])
+        )
         self.assertEqual(self.opponent.stat_modifiers["attack"], 0)
         self.assertEqual(self.move.pp, 19)
 

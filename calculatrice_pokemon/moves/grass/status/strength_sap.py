@@ -31,12 +31,14 @@ class StrengthSap(Moves):
                 "condition": "strength_sap",
                 "failed": True,
                 "healed": 0,
-                "stat_changes": [{
-                    "stat": "attack",
-                    "stages": 0,
-                    "applied": False,
-                    "recipient": "target",
-                }],
+                "stat_changes": [
+                    {
+                        "stat": "attack",
+                        "stages": 0,
+                        "applied": False,
+                        "recipient": "target",
+                    }
+                ],
             }
 
         target.stat_modifiers["attack"] = attack_stage - 1
@@ -47,10 +49,12 @@ class StrengthSap(Moves):
             "condition": "strength_sap",
             "failed": False,
             "healed": healing,
-            "stat_changes": [{
-                "stat": "attack",
-                "stages": -1,
-                "applied": True,
-                "recipient": "target",
-            }],
+            "stat_changes": [
+                {
+                    "stat": "attack",
+                    "stages": -1,
+                    "applied": True,
+                    "recipient": "target",
+                }
+            ],
         }

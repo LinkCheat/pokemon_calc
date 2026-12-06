@@ -47,7 +47,10 @@ class FlowerTrickTests(unittest.TestCase):
         attacker.stat_modifiers["accuracy"] = -6
         defender.stat_modifiers["evasion"] = 6
 
-        with patch("field.random.random", side_effect=AssertionError("accuracy roll should be skipped")):
+        with patch(
+            "field.random.random",
+            side_effect=AssertionError("accuracy roll should be skipped"),
+        ):
             self.assertTrue(battle_field.attack_hits(attacker, defender, move))
 
 

@@ -21,7 +21,9 @@ class BulletSeedTests(unittest.TestCase):
         self.assertEqual(move.power, 25)
         self.assertEqual(move.accuracy, 100)
         self.assertEqual(move.max_pp, 30)
-        with patch("moves.grass.physical.bullet_seed.random.choices", return_value=[4]) as choices:
+        with patch(
+            "moves.grass.physical.bullet_seed.random.choices", return_value=[4]
+        ) as choices:
             self.assertEqual(move.get_hit_count(None, None), 4)
 
         choices.assert_called_once_with(

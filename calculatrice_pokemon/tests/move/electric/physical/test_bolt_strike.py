@@ -74,9 +74,7 @@ class BoltStrikeTests(unittest.TestCase):
     def test_miss_does_not_attempt_to_paralyze(self):
         with (
             patch.object(self.battle_field, "attack_hits", return_value=False),
-            patch(
-                "moves.electric.physical.bolt_strike.random.random"
-            ) as roll,
+            patch("moves.electric.physical.bolt_strike.random.random") as roll,
         ):
             result = self.battle_field.resolve_move("player", self.move)
 
