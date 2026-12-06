@@ -43,7 +43,7 @@ class SolarBladeTests(unittest.TestCase):
             patch.object(self.battle_field, "calculate_damage", return_value=10),
             patch.object(self.battle_field, "attack_hits", return_value=True),
         ):
-            first_turn = self.battle_field.resolve_turn(0, 0)
+            self.battle_field.resolve_turn(0, 0)
             self.assertTrue(self.user.charging_move is self.move)
             self.assertEqual(self.target.current_hp, self.target.max_hp)
             self.assertEqual(self.move.pp, 9)
@@ -51,9 +51,7 @@ class SolarBladeTests(unittest.TestCase):
             second_turn = self.battle_field.resolve_turn(1, 0)
 
         solar_result = next(
-            item["result"]
-            for item in second_turn
-            if item["action"]["side"] == "player"
+            item["result"] for item in second_turn if item["action"]["side"] == "player"
         )
         self.assertEqual(solar_result["damage"], 10)
         self.assertFalse(solar_result.get("charging", False))
@@ -66,7 +64,9 @@ class SolarBladeTests(unittest.TestCase):
             with self.subTest(weather=weather):
                 self.battle_field.weather = weather
                 with (
-                    patch.object(self.battle_field, "calculate_damage", return_value=10),
+                    patch.object(
+                        self.battle_field, "calculate_damage", return_value=10
+                    ),
                     patch.object(self.battle_field, "attack_hits", return_value=True),
                 ):
                     result = self.battle_field.resolve_move("player", self.move)

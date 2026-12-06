@@ -53,7 +53,9 @@ class GrassKnotTests(unittest.TestCase):
     def test_damage_calculation_uses_target_weight_power(self):
         self.target.weight = 10
 
-        with patch.object(self.battle_field, "calculate_damage_modifiers", return_value=1.0):
+        with patch.object(
+            self.battle_field, "calculate_damage_modifiers", return_value=1.0
+        ):
             light_target_damage = self.battle_field.calculate_damage(
                 self.user,
                 self.target,

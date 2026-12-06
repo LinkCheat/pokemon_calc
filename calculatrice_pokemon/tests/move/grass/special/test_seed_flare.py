@@ -35,7 +35,9 @@ class SeedFlareTests(unittest.TestCase):
         with (
             patch.object(self.battle_field, "attack_hits", return_value=True),
             patch.object(self.battle_field, "calculate_damage", return_value=10),
-            patch("moves.grass.special.seed_flare.random.random", return_value=0.399999),
+            patch(
+                "moves.grass.special.seed_flare.random.random", return_value=0.399999
+            ),
         ):
             result = self.battle_field.resolve_move("player", self.move)
 

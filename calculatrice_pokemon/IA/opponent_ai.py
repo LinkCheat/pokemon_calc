@@ -13,10 +13,25 @@ except ImportError:
 
 
 def evaluate_state(current_field, simulated_field):
-    """Score the simulated state's benefits to the opponent over the current state."""
+    """Score a simulated state from the opponent's perspective.
+
+    Parameters
+    ----------
+    current_field : Field
+        Battle state before the simulated turn.
+    simulated_field : Field
+        Battle state after the simulated turn.
+
+    Returns
+    -------
+    float
+        Relative value of the simulated state for the opponent.
+    """
     score = 0.0
     score += _evaluate_team(current_field.player_team, simulated_field.player_team, -1)
-    score += _evaluate_team(current_field.opponent_team, simulated_field.opponent_team, 1)
+    score += _evaluate_team(
+        current_field.opponent_team, simulated_field.opponent_team, 1
+    )
     if current_field.terrain is not simulated_field.terrain:
         score += 1
     if current_field.weather is not simulated_field.weather:
@@ -106,7 +121,7 @@ def _available_action_indexes(battle_field, side):
                 ) from error
         else:
             for move_index, selected_move in enumerate(
-                active_pokemon.moves[:active_pokemon.MAX_MOVES]
+                active_pokemon.moves[: active_pokemon.MAX_MOVES]
             ):
                 if selected_move.pp > 0:
                     action_indexes.append(move_index)
@@ -122,8 +137,7 @@ def _available_action_indexes(battle_field, side):
     can_switch = active_pokemon.current_hp <= 0 or (
         active_pokemon.locked_move is None
         and not (
-            active_pokemon.ingrain_active
-            and Type.GHOST not in active_pokemon.type
+            active_pokemon.ingrain_active and Type.GHOST not in active_pokemon.type
         )
         and not (
             active_pokemon.snap_trap_turns_remaining > 0
@@ -133,18 +147,11 @@ def _available_action_indexes(battle_field, side):
     )
     if can_switch:
         team = (
-            battle_field.player_team
-            if side == "player"
-            else battle_field.opponent_team
+            battle_field.player_team if side == "player" else battle_field.opponent_team
         )
         for team_index, teammate in enumerate(team):
-            if (
-                teammate is not active_pokemon
-                and teammate.current_hp > 0
-            ):
-                action_indexes.append(
-                    battle_field.SWITCH_INDEX_OFFSET + team_index
-                )
+            if teammate is not active_pokemon and teammate.current_hp > 0:
+                action_indexes.append(battle_field.SWITCH_INDEX_OFFSET + team_index)
 
     if not action_indexes:
         raise ValueError(f"Aucune action légale n'est disponible pour {side}.")
@@ -189,16 +196,15 @@ def _predict_player_action_and_response(battle_field, evaluation_function):
                 evaluation_function,
                 random_state,
             )
-            analysis.append({
-                "player_action": player_action,
-                "opponent_responses": responses,
-                "best_opponent_action": opponent_action,
-                "best_opponent_score": opponent_score,
-            })
-            if (
-                best_opponent_score is None
-                or opponent_score < best_opponent_score
-            ):
+            analysis.append(
+                {
+                    "player_action": player_action,
+                    "opponent_responses": responses,
+                    "best_opponent_action": opponent_action,
+                    "best_opponent_score": opponent_score,
+                }
+            )
+            if best_opponent_score is None or opponent_score < best_opponent_score:
                 best_player_action = player_action
                 best_opponent_action = opponent_action
                 best_opponent_score = opponent_score
@@ -216,7 +222,20 @@ def _predict_player_action_and_response(battle_field, evaluation_function):
 
 
 def predict_player_action(battle_field, evaluation_function=None):
-    """Predict the player's action that minimizes the opponent's best score."""
+    """Predict the player's action that minimizes the opponent's best score.
+
+    Parameters
+    ----------
+    battle_field : Field
+        Current battle state.
+    evaluation_function : callable, optional
+        Function that scores the current and simulated states.
+
+    Returns
+    -------
+    int
+        Index of the predicted player action.
+    """
     if evaluation_function is None:
         evaluation_function = evaluate_state
 
@@ -228,7 +247,20 @@ def predict_player_action(battle_field, evaluation_function=None):
 
 
 def choose_action(battle_field, evaluation_function=None):
-    """Choose the best opponent response to the predicted player action."""
+    """Choose the best opponent response to the predicted player action.
+
+    Parameters
+    ----------
+    battle_field : Field
+        Current battle state.
+    evaluation_function : callable, optional
+        Function that scores the current and simulated states.
+
+    Returns
+    -------
+    int
+        Index of the selected opponent action.
+    """
     if evaluation_function is None:
         evaluation_function = evaluate_state
 

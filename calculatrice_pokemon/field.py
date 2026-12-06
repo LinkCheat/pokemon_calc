@@ -5,13 +5,14 @@ from enums.ability import Ability
 from enums.item import Item
 from enums.weather import Weather
 from enums.terrain import Terrain
-from enums.move_category import MoveCategory
 from enums.status_condition import STATUS_CONDITION
 from enums.type import Type
 from enums.type_chart import TypeChart
 
 
 class Field:
+    """Represent both teams and the shared state of a Pokémon battle."""
+
     MAX_TEAM_SIZE = 6
     SWITCH_INDEX_OFFSET = 5
     SWITCH_PRIORITY = 6
@@ -80,7 +81,9 @@ class Field:
         team = self._get_team(side)
 
         if len(team) >= self.MAX_TEAM_SIZE:
-            raise ValueError(f"Une équipe ne peut pas contenir plus de {self.MAX_TEAM_SIZE} Pokémon.")
+            raise ValueError(
+                f"Une équipe ne peut pas contenir plus de {self.MAX_TEAM_SIZE} Pokémon."
+            )
 
         team.append(pokemon)
         if len(team) == 1:
@@ -175,16 +178,17 @@ class Field:
                 outgoing_pokemon.current_hp > 0
                 and outgoing_pokemon.locked_move is not None
             ):
-                raise ValueError("Le Pokémon est bloqué sur une capacité et ne peut pas se retirer.")
-            if (
-                outgoing_pokemon.current_hp > 0
-                and (
-                    outgoing_pokemon.snap_trap_turns_remaining > 0
-                    or outgoing_pokemon.fire_spin_turns_remaining > 0
-                    or outgoing_pokemon.magma_storm_turns_remaining > 0
+                raise ValueError(
+                    "Le Pokémon est bloqué sur une capacité et ne peut pas se retirer."
                 )
+            if outgoing_pokemon.current_hp > 0 and (
+                outgoing_pokemon.snap_trap_turns_remaining > 0
+                or outgoing_pokemon.fire_spin_turns_remaining > 0
+                or outgoing_pokemon.magma_storm_turns_remaining > 0
             ):
-                raise ValueError("Le Pokémon actif est piégé et ne peut pas être retiré.")
+                raise ValueError(
+                    "Le Pokémon actif est piégé et ne peut pas être retiré."
+                )
             if (
                 outgoing_pokemon.current_hp > 0
                 and outgoing_pokemon.ingrain_active
@@ -304,12 +308,8 @@ class Field:
         if mega_evolution and not self.can_mega_evolve(side):
             raise ValueError("L'équipe ne peut pas méga-évoluer ce Pokémon.")
 
-        is_move_action = (
-            isinstance(action_index, int)
-            and (
-                0 <= action_index < active_pokemon.MAX_MOVES
-                or mega_evolution
-            )
+        is_move_action = isinstance(action_index, int) and (
+            0 <= action_index < active_pokemon.MAX_MOVES or mega_evolution
         )
         if is_move_action:
             move_index = (
@@ -317,8 +317,12 @@ class Field:
                 if mega_evolution
                 else action_index
             )
-            if active_pokemon.locked_move is None and move_index >= len(active_pokemon.moves):
-                raise ValueError(f"Aucune attaque à l'index {action_index} pour le Pokémon actif.")
+            if active_pokemon.locked_move is None and move_index >= len(
+                active_pokemon.moves
+            ):
+                raise ValueError(
+                    f"Aucune attaque à l'index {action_index} pour le Pokémon actif."
+                )
             selected_move = (
                 active_pokemon.locked_move
                 or active_pokemon.charging_move
@@ -331,7 +335,9 @@ class Field:
                 and active_pokemon.locked_move is None
                 and selected_move.pp <= 0
             ):
-                raise ValueError(f"{selected_move.name} n'a plus de PP et ne peut pas être sélectionnée.")
+                raise ValueError(
+                    f"{selected_move.name} n'a plus de PP et ne peut pas être sélectionnée."
+                )
             opposing_side = "opponent" if side == "player" else "player"
             target = self._get_active_pokemon(opposing_side)
             return {
@@ -345,25 +351,21 @@ class Field:
 
         if (
             isinstance(action_index, int)
-            and self.SWITCH_INDEX_OFFSET
-            <= action_index
-            < self.MEGA_ACTION_OFFSET
+            and self.SWITCH_INDEX_OFFSET <= action_index < self.MEGA_ACTION_OFFSET
         ):
             team_index = action_index - self.SWITCH_INDEX_OFFSET
-            if (
-                active_pokemon.current_hp > 0
-                and active_pokemon.locked_move is not None
-            ):
-                raise ValueError("Le Pokémon est bloqué sur une capacité et ne peut pas se retirer.")
-            if (
-                active_pokemon.current_hp > 0
-                and (
-                    active_pokemon.snap_trap_turns_remaining > 0
-                    or active_pokemon.fire_spin_turns_remaining > 0
-                    or active_pokemon.magma_storm_turns_remaining > 0
+            if active_pokemon.current_hp > 0 and active_pokemon.locked_move is not None:
+                raise ValueError(
+                    "Le Pokémon est bloqué sur une capacité et ne peut pas se retirer."
                 )
+            if active_pokemon.current_hp > 0 and (
+                active_pokemon.snap_trap_turns_remaining > 0
+                or active_pokemon.fire_spin_turns_remaining > 0
+                or active_pokemon.magma_storm_turns_remaining > 0
             ):
-                raise ValueError("Le Pokémon actif est piégé et ne peut pas être retiré.")
+                raise ValueError(
+                    "Le Pokémon actif est piégé et ne peut pas être retiré."
+                )
             if (
                 active_pokemon.current_hp > 0
                 and active_pokemon.ingrain_active
@@ -371,7 +373,9 @@ class Field:
             ):
                 raise ValueError("Le Pokémon est enraciné et ne peut pas se retirer.")
             if not 0 <= team_index < len(team):
-                raise ValueError(f"L'index de switch {action_index} ne désigne aucun Pokémon de l'équipe.")
+                raise ValueError(
+                    f"L'index de switch {action_index} ne désigne aucun Pokémon de l'équipe."
+                )
             selected_pokemon = team[team_index]
             if selected_pokemon.current_hp <= 0:
                 raise ValueError("Impossible de switcher vers un Pokémon K.O.")
@@ -418,7 +422,11 @@ class Field:
         if player_priority != opponent_priority:
             first_side = "player" if player_priority > opponent_priority else "opponent"
         elif player_pokemon.stats["speed"] != opponent_pokemon.stats["speed"]:
-            first_side = "player" if player_pokemon.stats["speed"] > opponent_pokemon.stats["speed"] else "opponent"
+            first_side = (
+                "player"
+                if player_pokemon.stats["speed"] > opponent_pokemon.stats["speed"]
+                else "opponent"
+            )
         else:
             first_side = random.choice(("player", "opponent"))
 
@@ -445,7 +453,9 @@ class Field:
                 action["pokemon"].shell_trap_armed = True
         turn_results = []
         for action in resolved_actions:
-            if not self.has_living_pokemon("player") or not self.has_living_pokemon("opponent"):
+            if not self.has_living_pokemon("player") or not self.has_living_pokemon(
+                "opponent"
+            ):
                 break
 
             if action["type"] == "switch":
@@ -468,8 +478,7 @@ class Field:
                 action["type"] == "move"
                 and result is not None
                 and (
-                    not result.get("unable_to_act")
-                    or result.get("confusion_self_hit")
+                    not result.get("unable_to_act") or result.get("confusion_self_hit")
                 )
             ):
                 lock_effect = self._advance_move_lock(action["pokemon"])
@@ -526,14 +535,16 @@ class Field:
             }
             if item_healing is not None:
                 result["item_healing"] = [item_healing]
-            residual_results.append({
-                "action": {
-                    "type": "fire_spin_residual",
-                    "side": side,
-                    "pokemon": trapped_pokemon,
-                },
-                "result": result,
-            })
+            residual_results.append(
+                {
+                    "action": {
+                        "type": "fire_spin_residual",
+                        "side": side,
+                        "pokemon": trapped_pokemon,
+                    },
+                    "result": result,
+                }
+            )
         return residual_results
 
     def _apply_magma_storm(self):
@@ -576,14 +587,16 @@ class Field:
             }
             if item_healing is not None:
                 result["item_healing"] = [item_healing]
-            residual_results.append({
-                "action": {
-                    "type": "magma_storm_residual",
-                    "side": side,
-                    "pokemon": trapped_pokemon,
-                },
-                "result": result,
-            })
+            residual_results.append(
+                {
+                    "action": {
+                        "type": "magma_storm_residual",
+                        "side": side,
+                        "pokemon": trapped_pokemon,
+                    },
+                    "result": result,
+                }
+            )
         return residual_results
 
     def _apply_syrup_bomb(self):
@@ -607,19 +620,21 @@ class Field:
                 target.stat_modifiers["speed"] -= 1
 
             target.syrupy_turns_remaining -= 1
-            residual_results.append({
-                "action": {
-                    "type": "syrup_bomb_residual",
-                    "side": side,
-                    "pokemon": target,
-                },
-                "result": {
-                    "stat": "speed",
-                    "stages": -1 if applied else 0,
-                    "applied": applied,
-                    "turns_remaining": target.syrupy_turns_remaining,
-                },
-            })
+            residual_results.append(
+                {
+                    "action": {
+                        "type": "syrup_bomb_residual",
+                        "side": side,
+                        "pokemon": target,
+                    },
+                    "result": {
+                        "stat": "speed",
+                        "stages": -1 if applied else 0,
+                        "applied": applied,
+                        "turns_remaining": target.syrupy_turns_remaining,
+                    },
+                }
+            )
         return residual_results
 
     def _apply_ingrain(self):
@@ -627,11 +642,7 @@ class Field:
         residual_results = []
         for side in ("player", "opponent"):
             pokemon = self._get_active_pokemon(side)
-            if (
-                pokemon is None
-                or pokemon.current_hp <= 0
-                or not pokemon.ingrain_active
-            ):
+            if pokemon is None or pokemon.current_hp <= 0 or not pokemon.ingrain_active:
                 continue
 
             healing = min(
@@ -642,22 +653,21 @@ class Field:
                 continue
 
             pokemon.current_hp += healing
-            residual_results.append({
-                "action": {
-                    "type": "ingrain_residual",
-                    "side": side,
-                    "pokemon": pokemon,
-                },
-                "result": {"healed": healing},
-            })
+            residual_results.append(
+                {
+                    "action": {
+                        "type": "ingrain_residual",
+                        "side": side,
+                        "pokemon": pokemon,
+                    },
+                    "result": {"healed": healing},
+                }
+            )
         return residual_results
 
     def _apply_grassy_terrain(self):
         """Apply Grassy Terrain healing, then count down the active terrain."""
-        if (
-            self.terrain is None
-            or self.terrain_turns_remaining <= 0
-        ):
+        if self.terrain is None or self.terrain_turns_remaining <= 0:
             return []
 
         residual_results = []
@@ -679,17 +689,19 @@ class Field:
                     continue
 
                 pokemon.current_hp += healing
-                residual_results.append({
-                    "action": {
-                        "type": "grassy_terrain_residual",
-                        "side": side,
-                        "pokemon": pokemon,
-                    },
-                    "result": {
-                        "healed": healing,
-                        "turns_remaining": self.terrain_turns_remaining - 1,
-                    },
-                })
+                residual_results.append(
+                    {
+                        "action": {
+                            "type": "grassy_terrain_residual",
+                            "side": side,
+                            "pokemon": pokemon,
+                        },
+                        "result": {
+                            "healed": healing,
+                            "turns_remaining": self.terrain_turns_remaining - 1,
+                        },
+                    }
+                )
 
         self.terrain_turns_remaining -= 1
         if self.terrain_turns_remaining <= 0:
@@ -706,16 +718,18 @@ class Field:
                 continue
 
             pokemon.magnet_rise_turns_remaining -= 1
-            residual_results.append({
-                "action": {
-                    "type": "magnet_rise_residual",
-                    "side": side,
-                    "pokemon": pokemon,
-                },
-                "result": {
-                    "turns_remaining": pokemon.magnet_rise_turns_remaining,
-                },
-            })
+            residual_results.append(
+                {
+                    "action": {
+                        "type": "magnet_rise_residual",
+                        "side": side,
+                        "pokemon": pokemon,
+                    },
+                    "result": {
+                        "turns_remaining": pokemon.magnet_rise_turns_remaining,
+                    },
+                }
+            )
         return residual_results
 
     def _apply_weather(self):
@@ -729,14 +743,16 @@ class Field:
         if ended:
             self.weather = None
 
-        return [{
-            "action": {"type": "weather_residual"},
-            "result": {
-                "weather": weather,
-                "turns_remaining": self.weather_turns_remaining,
-                "ended": ended,
-            },
-        }]
+        return [
+            {
+                "action": {"type": "weather_residual"},
+                "result": {
+                    "weather": weather,
+                    "turns_remaining": self.weather_turns_remaining,
+                    "ended": ended,
+                },
+            }
+        ]
 
     def _advance_move_lock(self, pokemon):
         """Count a completed locked turn and apply its end-of-lock effect."""
@@ -792,14 +808,16 @@ class Field:
             }
             if item_healing is not None:
                 result["item_healing"] = [item_healing]
-            residual_results.append({
-                "action": {
-                    "type": "snap_trap_residual",
-                    "side": side,
-                    "pokemon": trapped_pokemon,
-                },
-                "result": result,
-            })
+            residual_results.append(
+                {
+                    "action": {
+                        "type": "snap_trap_residual",
+                        "side": side,
+                        "pokemon": trapped_pokemon,
+                    },
+                    "result": result,
+                }
+            )
         return residual_results
 
     def _apply_leech_seed(self):
@@ -829,14 +847,16 @@ class Field:
             }
             if item_healing is not None:
                 result["item_healing"] = [item_healing]
-            residual_results.append({
-                "action": {
-                    "type": "leech_seed_residual",
-                    "side": target_side,
-                    "pokemon": target,
-                },
-                "result": result,
-            })
+            residual_results.append(
+                {
+                    "action": {
+                        "type": "leech_seed_residual",
+                        "side": target_side,
+                        "pokemon": target,
+                    },
+                    "result": result,
+                }
+            )
         return residual_results
 
     @staticmethod
@@ -874,7 +894,9 @@ class Field:
         if accuracy >= 101:
             return True
 
-        accuracy_multiplier = self._stage_multiplier(attacker.stat_modifiers["accuracy"])
+        accuracy_multiplier = self._stage_multiplier(
+            attacker.stat_modifiers["accuracy"]
+        )
         evasion_multiplier = self._stage_multiplier(defender.stat_modifiers["evasion"])
         hit_chance = accuracy * accuracy_multiplier / evasion_multiplier
         if hit_chance >= 100:
@@ -898,7 +920,9 @@ class Field:
                 and self._is_grounded(defender)
             ):
                 continue
-            effectiveness *= self.calculate_type_effectiveness(move_type, defending_type)
+            effectiveness *= self.calculate_type_effectiveness(
+                move_type, defending_type
+            )
         return effectiveness
 
     def is_immune_to_move(self, move, defender, attacker=None):
@@ -991,10 +1015,7 @@ class Field:
                 modifiers *= 1.5
             elif move_type is Type.WATER:
                 modifiers *= 0.5
-        if (
-            attacker.item is Item.LIFE_ORB
-            and move.uses_damage_formula()
-        ):
+        if attacker.item is Item.LIFE_ORB and move.uses_damage_formula():
             modifiers *= 1.3
         return modifiers
 
@@ -1117,7 +1138,9 @@ class Field:
         opponent_side = "opponent" if side == "player" else "player"
         defender = self._get_active_pokemon(opponent_side)
         if attacker is None or defender is None:
-            raise ValueError("Chaque camp doit avoir un Pokémon actif pour résoudre une attaque.")
+            raise ValueError(
+                "Chaque camp doit avoir un Pokémon actif pour résoudre une attaque."
+            )
         attacker._battle_field = self
         defender._battle_field = self
         is_protection_move = move.is_protection_move()
@@ -1214,7 +1237,9 @@ class Field:
                 }
 
         if not is_releasing_charge and not is_releasing_lock and move.pp <= 0:
-            raise ValueError(f"{move.name} n'a plus de PP et ne peut pas être utilisée.")
+            raise ValueError(
+                f"{move.name} n'a plus de PP et ne peut pas être utilisée."
+            )
 
         if is_releasing_charge:
             attacker.charging_move = None
@@ -1352,11 +1377,7 @@ class Field:
             defender.current_hp = max(0, defender.current_hp - hit_damage)
             hits += 1
 
-        if (
-            hits > 0
-            and move.category.name == "PHYSICAL"
-            and defender.shell_trap_armed
-        ):
+        if hits > 0 and move.category.name == "PHYSICAL" and defender.shell_trap_armed:
             defender.shell_trap_triggered = True
 
         if move.applies_field_effect():

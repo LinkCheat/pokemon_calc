@@ -7,11 +7,11 @@ from .volt_tackle import VoltTackle
 from .wild_charge import WildCharge
 
 __all__ = [
-	"BoltStrike",
-	"Nuzzle",
-	"Spark",
-	"ThunderFang",
-	"ThunderPunch",
-	"VoltTackle",
-	"WildCharge",
+    "BoltStrike",
+    "Nuzzle",
+    "Spark",
+    "ThunderFang",
+    "ThunderPunch",
+    "VoltTackle",
+    "WildCharge",
 ]

@@ -68,9 +68,7 @@ class VoltTackleTests(unittest.TestCase):
     def test_electric_type_target_is_immune_to_paralysis(self):
         electric_target = Pokemon("Pikachu")
 
-        with patch(
-            "moves.electric.physical.volt_tackle.random.random"
-        ) as roll:
+        with patch("moves.electric.physical.volt_tackle.random.random") as roll:
             result = self.move.apply_effect(self.attacker, electric_target, 30)
 
         self.assertEqual(result["recoil"], 10)

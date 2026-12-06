@@ -68,9 +68,7 @@ class OpponentAITests(unittest.TestCase):
 
         self.assertEqual(action_index, 0)
         self.assertEqual(len(evaluations), 4)
-        self.assertTrue(
-            all(simulated.turn_number == 1 for _, simulated in evaluations)
-        )
+        self.assertTrue(all(simulated.turn_number == 1 for _, simulated in evaluations))
         self.assertEqual(self.battle_field.turn_number, 0)
         self.assertEqual(self.battle_field.opponent_active_pokemon, self.opponent)
         self.assertGreater(self.opponent.current_hp, 0)
@@ -121,9 +119,7 @@ class OpponentAITests(unittest.TestCase):
             with patch.object(ai_decision_log, "LOG_FILE", log_file):
                 choose_action(
                     self.battle_field,
-                    lambda current, simulated: float(
-                        simulated.player_action_index
-                    ),
+                    lambda current, simulated: float(simulated.player_action_index),
                 )
 
             log = log_file.read_text(encoding="utf-8")
@@ -158,9 +154,7 @@ class OpponentAITests(unittest.TestCase):
 
     def test_scores_standard_statuses_against_the_affected_side(self):
         simulated_field = copy.deepcopy(self.battle_field)
-        simulated_field.player_active_pokemon.status_condition = (
-            STATUS_CONDITION.BURN
-        )
+        simulated_field.player_active_pokemon.status_condition = STATUS_CONDITION.BURN
         self.assertEqual(evaluate_state(self.battle_field, simulated_field), 1)
 
         simulated_field.opponent_active_pokemon.status_condition = (
@@ -203,43 +197,30 @@ class OpponentAITests(unittest.TestCase):
 
         self.assertEqual(evaluate_state(self.battle_field, simulated_field), 2)
 
-
     def test_scores_electric_minor_statuses(self):
         simulated_field = copy.deepcopy(self.battle_field)
         simulated_field.player_active_pokemon.electric_charge_active = True
-        self.assertAlmostEqual(
-            evaluate_state(self.battle_field, simulated_field), -0.5
-        )
+        self.assertAlmostEqual(evaluate_state(self.battle_field, simulated_field), -0.5)
 
         simulated_field = copy.deepcopy(self.battle_field)
         simulated_field.player_active_pokemon.electrified = True
-        self.assertAlmostEqual(
-            evaluate_state(self.battle_field, simulated_field), 0.5
-        )
+        self.assertAlmostEqual(evaluate_state(self.battle_field, simulated_field), 0.5)
 
         simulated_field = copy.deepcopy(self.battle_field)
         simulated_field.player_active_pokemon.magnet_rise_turns_remaining = 2
-        self.assertAlmostEqual(
-            evaluate_state(self.battle_field, simulated_field), -0.5
-        )
+        self.assertAlmostEqual(evaluate_state(self.battle_field, simulated_field), -0.5)
 
         simulated_field = copy.deepcopy(self.battle_field)
         simulated_field.opponent_active_pokemon.electric_charge_active = True
-        self.assertAlmostEqual(
-            evaluate_state(self.battle_field, simulated_field), 0.5
-        )
+        self.assertAlmostEqual(evaluate_state(self.battle_field, simulated_field), 0.5)
 
         simulated_field = copy.deepcopy(self.battle_field)
         simulated_field.opponent_active_pokemon.electrified = True
-        self.assertAlmostEqual(
-            evaluate_state(self.battle_field, simulated_field), -0.5
-        )
+        self.assertAlmostEqual(evaluate_state(self.battle_field, simulated_field), -0.5)
 
         simulated_field = copy.deepcopy(self.battle_field)
         simulated_field.opponent_active_pokemon.magnet_rise_turns_remaining = 2
-        self.assertAlmostEqual(
-            evaluate_state(self.battle_field, simulated_field), 0.5
-        )
+        self.assertAlmostEqual(evaluate_state(self.battle_field, simulated_field), 0.5)
 
 
 if __name__ == "__main__":

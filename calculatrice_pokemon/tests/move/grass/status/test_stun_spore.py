@@ -77,9 +77,7 @@ class StunSporeTests(unittest.TestCase):
 
         result = self.move.effect(self.user, self.target)
 
-        assert_status_unchanged(
-            self, self.target, result, STATUS_CONDITION.POISON
-        )
+        assert_status_unchanged(self, self.target, result, STATUS_CONDITION.POISON)
 
 
 if __name__ == "__main__":

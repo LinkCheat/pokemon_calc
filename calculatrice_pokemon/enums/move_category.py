@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class MoveCategory(Enum):
     PHYSICAL = "Physical"
     SPECIAL = "Special"

@@ -17,8 +17,21 @@ from .solar_beam import SolarBeam
 from .syrup_bomb import SyrupBomb
 
 __all__ = [
-    "Absorb", "AppleAcid", "Chloroblast", "EnergyBall", "FrenzyPlant",
-    "GigaDrain", "GrassKnot", "GrassPledge", "LeafStorm", "LeafTornado", "MagicalLeaf",
-    "MatchaGotcha", "MegaDrain", "PetalDance", "SeedFlare", "SolarBeam",
+    "Absorb",
+    "AppleAcid",
+    "Chloroblast",
+    "EnergyBall",
+    "FrenzyPlant",
+    "GigaDrain",
+    "GrassKnot",
+    "GrassPledge",
+    "LeafStorm",
+    "LeafTornado",
+    "MagicalLeaf",
+    "MatchaGotcha",
+    "MegaDrain",
+    "PetalDance",
+    "SeedFlare",
+    "SolarBeam",
     "SyrupBomb",
 ]

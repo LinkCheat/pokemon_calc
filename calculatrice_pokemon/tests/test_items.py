@@ -220,7 +220,9 @@ class ItemTests(unittest.TestCase):
             self.attacker.max_hp // 10,
         )
         self.assertEqual(self.defender.current_hp, self.defender.max_hp - 25)
-        self.assertEqual(self.attacker.current_hp, starting_hp - self.attacker.max_hp // 10)
+        self.assertEqual(
+            self.attacker.current_hp, starting_hp - self.attacker.max_hp // 10
+        )
 
     def test_status_move_does_not_cause_life_orb_recoil(self):
         move = self.attacker.moves[2]

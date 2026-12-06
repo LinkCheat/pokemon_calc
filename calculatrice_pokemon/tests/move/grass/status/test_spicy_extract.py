@@ -42,9 +42,14 @@ class SpicyExtractTests(unittest.TestCase):
             [change["stages"] for change in result["effect"]["stat_changes"]],
             [2, -2],
         )
-        self.assertTrue(all(change["applied"] for change in result["effect"]["stat_changes"]))
         self.assertTrue(
-            all(change["recipient"] == "target" for change in result["effect"]["stat_changes"])
+            all(change["applied"] for change in result["effect"]["stat_changes"])
+        )
+        self.assertTrue(
+            all(
+                change["recipient"] == "target"
+                for change in result["effect"]["stat_changes"]
+            )
         )
         self.assertEqual(self.user.stat_modifiers["attack"], 0)
         self.assertEqual(self.move.pp, 14)

@@ -30,7 +30,7 @@ class BurningBulwark(Moves):
     def get_protection_success_chance(self, protection_streak):
         """Divide successive success chances by three, with a 1/729 floor."""
         return max(
-            1 / (3 ** protection_streak),
+            1 / (3**protection_streak),
             self.MINIMUM_PROTECTION_CHANCE,
         )
 

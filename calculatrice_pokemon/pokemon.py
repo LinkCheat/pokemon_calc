@@ -10,6 +10,8 @@ from enums.status_condition import STATUS_CONDITION
 
 
 class Pokemon:
+    """Represent a Pokémon's battle statistics, moves, and temporary effects."""
+
     MAX_MOVES = 4
 
     def __init__(self, name, form=None):
@@ -37,7 +39,7 @@ class Pokemon:
             "hp": 0,
             "attack": 0,
             "defense": 0,
-            "sp_atk": 0,   
+            "sp_atk": 0,
             "sp_def": 0,
             "speed": 0,
         }
@@ -51,7 +53,7 @@ class Pokemon:
             "hp": 31,
             "attack": 31,
             "defense": 31,
-            "sp_atk": 31,   
+            "sp_atk": 31,
             "sp_def": 31,
             "speed": 31,
         }
@@ -63,7 +65,7 @@ class Pokemon:
             "sp_def": 0,
             "speed": 0,
         }
-        
+
         self.status_condition = None
         self.sleep_turns_remaining = 0
         self.charging_move = None
@@ -98,8 +100,12 @@ class Pokemon:
             "evasion": 0,
             "critical_hit": 0,
         }
-        self.debuffs = [] #pour tout statut stackable hormis burn, freeze, paralysis, poison, sleep et modificateurs de stats
-        self.teracristal_type = self.type[0]  # Par défaut, le type de Teracristal est le premier type du Pokémon
+        self.debuffs = (
+            []
+        )  # pour tout statut stackable hormis burn, freeze, paralysis, poison, sleep et modificateurs de stats
+        self.teracristal_type = self.type[
+            0
+        ]  # Par défaut, le type de Teracristal est le premier type du Pokémon
         self.teracristal_active = False  # Par défaut, le Teracristal n'est pas actif
 
         self.calculateStats()
@@ -117,7 +123,9 @@ class Pokemon:
             ValueError: If this Pokémon already has the maximum number of moves.
         """
         if len(self.moves) >= self.MAX_MOVES:
-            raise ValueError(f"Un Pokémon ne peut pas avoir plus de {self.MAX_MOVES} attaques.")
+            raise ValueError(
+                f"Un Pokémon ne peut pas avoir plus de {self.MAX_MOVES} attaques."
+            )
 
         move.pp = move.max_pp
         self.moves.append(move)
@@ -183,7 +191,6 @@ class Pokemon:
         self.mega_evolved = False
         return True
 
-
     @staticmethod
     def _parse_type(type_name):
         """Map a CSV type name to its enum, treating blank values as Type.NONE."""
@@ -231,7 +238,9 @@ class Pokemon:
                 if requested_form == "":
                     if row_form == "":
                         return Pokemon._build_pokemon_data(row)
-                elif Pokemon._normalize_text(row_form) == Pokemon._normalize_text(requested_form):
+                elif Pokemon._normalize_text(row_form) == Pokemon._normalize_text(
+                    requested_form
+                ):
                     return Pokemon._build_pokemon_data(row)
 
         if requested_form:
@@ -265,36 +274,214 @@ class Pokemon:
             "stats": stats,
             "weight": float(row["Weight"]),
         }
-        
+
     def _nature_multiplier(self, stat_name):
         """Return this Pokémon's nature multiplier for a stat (1.0 if neutral)."""
         nature_multipliers = {
-            Nature.HARDY: {"hp": 1.0, "attack": 1.0, "defense": 1.0, "sp_atk": 1.0, "sp_def": 1.0, "speed": 1.0},
-            Nature.LONELY: {"hp": 1.0, "attack": 1.1, "defense": 0.9, "sp_atk": 1.0, "sp_def": 1.0, "speed": 1.0},
-            Nature.BRAVE: {"hp": 1.0, "attack": 1.1, "defense": 1.0, "sp_atk": 1.0, "sp_def": 1.0, "speed": 0.9},
-            Nature.ADAMANT: {"hp": 1.0, "attack": 1.1, "defense": 1.0, "sp_atk": 0.9, "sp_def": 1.0, "speed": 1.0},
-            Nature.NAUGHTY: {"hp": 1.0, "attack": 1.1, "defense": 1.0, "sp_atk": 1.0, "sp_def": 0.9, "speed": 1.0},
-            Nature.BOLD: {"hp": 1.0, "attack": 0.9, "defense": 1.1, "sp_atk": 1.0, "sp_def": 1.0, "speed": 1.0},
-            Nature.DOCILE: {"hp": 1.0, "attack": 1.0, "defense": 1.0, "sp_atk": 1.0, "sp_def": 1.0, "speed": 1.0},
-            Nature.RELAXED: {"hp": 1.0, "attack": 1.0, "defense": 1.1, "sp_atk": 1.0, "sp_def": 1.0, "speed": 0.9},
-            Nature.IMPISH: {"hp": 1.0, "attack": 1.0, "defense": 1.1, "sp_atk": 0.9, "sp_def": 1.0, "speed": 1.0},
-            Nature.LAX: {"hp": 1.0, "attack": 1.0, "defense": 1.1, "sp_atk": 1.0, "sp_def": 0.9, "speed": 1.0},
-            Nature.TIMID: {"hp": 1.0, "attack": 0.9, "defense": 1.0, "sp_atk": 1.0, "sp_def": 1.0, "speed": 1.1},
-            Nature.HASTY: {"hp": 1.0, "attack": 1.0, "defense": 0.9, "sp_atk": 1.0, "sp_def": 1.0, "speed": 1.1},
-            Nature.SERIOUS: {"hp": 1.0, "attack": 1.0, "defense": 1.0, "sp_atk": 1.0, "sp_def": 1.0, "speed": 1.0},
-            Nature.JOLLY: {"hp": 1.0, "attack": 1.0, "defense": 1.0, "sp_atk": 0.9, "sp_def": 1.0, "speed": 1.1},
-            Nature.NAIVE: {"hp": 1.0, "attack": 1.0, "defense": 1.0, "sp_atk": 1.0, "sp_def": 0.9, "speed": 1.1},
-            Nature.MODEST: {"hp": 1.0, "attack": 0.9, "defense": 1.0, "sp_atk": 1.1, "sp_def": 1.0, "speed": 1.0},
-            Nature.MILD: {"hp": 1.0, "attack": 1.0, "defense": 0.9, "sp_atk": 1.1, "sp_def": 1.0, "speed": 1.0},
-            Nature.QUIET: {"hp": 1.0, "attack": 1.0, "defense": 1.0, "sp_atk": 1.1, "sp_def": 1.0, "speed": 0.9},
-            Nature.BASHFUL: {"hp": 1.0, "attack": 1.0, "defense": 1.0, "sp_atk": 1.0, "sp_def": 1.0, "speed": 1.0},
-            Nature.RASH: {"hp": 1.0, "attack": 1.0, "defense": 1.0, "sp_atk": 1.1, "sp_def": 0.9, "speed": 1.0},
-            Nature.CALM: {"hp": 1.0, "attack": 0.9, "defense": 1.0, "sp_atk": 1.0, "sp_def": 1.1, "speed": 1.0},
-            Nature.GENTLE: {"hp": 1.0, "attack": 1.0, "defense": 0.9, "sp_atk": 1.0, "sp_def": 1.1, "speed": 1.0},
-            Nature.SASSY: {"hp": 1.0, "attack": 1.0, "defense": 1.0, "sp_atk": 1.0, "sp_def": 1.1, "speed": 0.9},
-            Nature.CAREFUL: {"hp": 1.0, "attack": 1.0, "defense": 1.0, "sp_atk": 0.9, "sp_def": 1.1, "speed": 1.0},
+            Nature.HARDY: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.0,
+                "sp_atk": 1.0,
+                "sp_def": 1.0,
+                "speed": 1.0,
+            },
+            Nature.LONELY: {
+                "hp": 1.0,
+                "attack": 1.1,
+                "defense": 0.9,
+                "sp_atk": 1.0,
+                "sp_def": 1.0,
+                "speed": 1.0,
+            },
+            Nature.BRAVE: {
+                "hp": 1.0,
+                "attack": 1.1,
+                "defense": 1.0,
+                "sp_atk": 1.0,
+                "sp_def": 1.0,
+                "speed": 0.9,
+            },
+            Nature.ADAMANT: {
+                "hp": 1.0,
+                "attack": 1.1,
+                "defense": 1.0,
+                "sp_atk": 0.9,
+                "sp_def": 1.0,
+                "speed": 1.0,
+            },
+            Nature.NAUGHTY: {
+                "hp": 1.0,
+                "attack": 1.1,
+                "defense": 1.0,
+                "sp_atk": 1.0,
+                "sp_def": 0.9,
+                "speed": 1.0,
+            },
+            Nature.BOLD: {
+                "hp": 1.0,
+                "attack": 0.9,
+                "defense": 1.1,
+                "sp_atk": 1.0,
+                "sp_def": 1.0,
+                "speed": 1.0,
+            },
+            Nature.DOCILE: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.0,
+                "sp_atk": 1.0,
+                "sp_def": 1.0,
+                "speed": 1.0,
+            },
+            Nature.RELAXED: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.1,
+                "sp_atk": 1.0,
+                "sp_def": 1.0,
+                "speed": 0.9,
+            },
+            Nature.IMPISH: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.1,
+                "sp_atk": 0.9,
+                "sp_def": 1.0,
+                "speed": 1.0,
+            },
+            Nature.LAX: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.1,
+                "sp_atk": 1.0,
+                "sp_def": 0.9,
+                "speed": 1.0,
+            },
+            Nature.TIMID: {
+                "hp": 1.0,
+                "attack": 0.9,
+                "defense": 1.0,
+                "sp_atk": 1.0,
+                "sp_def": 1.0,
+                "speed": 1.1,
+            },
+            Nature.HASTY: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 0.9,
+                "sp_atk": 1.0,
+                "sp_def": 1.0,
+                "speed": 1.1,
+            },
+            Nature.SERIOUS: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.0,
+                "sp_atk": 1.0,
+                "sp_def": 1.0,
+                "speed": 1.0,
+            },
+            Nature.JOLLY: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.0,
+                "sp_atk": 0.9,
+                "sp_def": 1.0,
+                "speed": 1.1,
+            },
+            Nature.NAIVE: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.0,
+                "sp_atk": 1.0,
+                "sp_def": 0.9,
+                "speed": 1.1,
+            },
+            Nature.MODEST: {
+                "hp": 1.0,
+                "attack": 0.9,
+                "defense": 1.0,
+                "sp_atk": 1.1,
+                "sp_def": 1.0,
+                "speed": 1.0,
+            },
+            Nature.MILD: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 0.9,
+                "sp_atk": 1.1,
+                "sp_def": 1.0,
+                "speed": 1.0,
+            },
+            Nature.QUIET: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.0,
+                "sp_atk": 1.1,
+                "sp_def": 1.0,
+                "speed": 0.9,
+            },
+            Nature.BASHFUL: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.0,
+                "sp_atk": 1.0,
+                "sp_def": 1.0,
+                "speed": 1.0,
+            },
+            Nature.RASH: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.0,
+                "sp_atk": 1.1,
+                "sp_def": 0.9,
+                "speed": 1.0,
+            },
+            Nature.CALM: {
+                "hp": 1.0,
+                "attack": 0.9,
+                "defense": 1.0,
+                "sp_atk": 1.0,
+                "sp_def": 1.1,
+                "speed": 1.0,
+            },
+            Nature.GENTLE: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 0.9,
+                "sp_atk": 1.0,
+                "sp_def": 1.1,
+                "speed": 1.0,
+            },
+            Nature.SASSY: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.0,
+                "sp_atk": 1.0,
+                "sp_def": 1.1,
+                "speed": 0.9,
+            },
+            Nature.CAREFUL: {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.0,
+                "sp_atk": 0.9,
+                "sp_def": 1.1,
+                "speed": 1.0,
+            },
         }
-        return nature_multipliers.get(self.nature, {"hp": 1.0, "attack": 1.0, "defense": 1.0, "sp_atk": 1.0, "sp_def": 1.0, "speed": 1.0}).get(stat_name, 1.0)
+        return nature_multipliers.get(
+            self.nature,
+            {
+                "hp": 1.0,
+                "attack": 1.0,
+                "defense": 1.0,
+                "sp_atk": 1.0,
+                "sp_def": 1.0,
+                "speed": 1.0,
+            },
+        ).get(stat_name, 1.0)
 
     def calculateStats(self):
         """Recalculate HP and battle stats from base stats, IVs, EVs, and level.
@@ -312,15 +499,22 @@ class Pokemon:
             level = self.level
 
             if stat_name == "hp":
-                stat_value = math.floor((2 * base + iv + math.floor(ev / 4)) * level / 100) + level + 10
+                stat_value = (
+                    math.floor((2 * base + iv + math.floor(ev / 4)) * level / 100)
+                    + level
+                    + 10
+                )
             else:
-                stat_value = math.floor((((2 * base + iv + math.floor(ev / 4)) * level / 100) + 5) * self._nature_multiplier(stat_name))
+                stat_value = math.floor(
+                    (((2 * base + iv + math.floor(ev / 4)) * level / 100) + 5)
+                    * self._nature_multiplier(stat_name)
+                )
 
                 statMod = self.stat_modifiers[stat_name]
-                if statMod>0:
-                    stat_value=stat_value*(1+0.5*statMod)
+                if statMod > 0:
+                    stat_value = stat_value * (1 + 0.5 * statMod)
                 else:
-                    stat_value=stat_value/(1+0.5*abs(statMod))
+                    stat_value = stat_value / (1 + 0.5 * abs(statMod))
 
                 if (
                     stat_name == "speed"

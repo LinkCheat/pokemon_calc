@@ -61,7 +61,9 @@ class SnapTrapTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pi\u00e9g\u00e9"):
             self.battle_field.switch_pokemon("opponent", 0)
         with self.assertRaisesRegex(ValueError, "pi\u00e9g\u00e9"):
-            self.battle_field.determine_attack_order(1, self.battle_field.SWITCH_INDEX_OFFSET)
+            self.battle_field.determine_attack_order(
+                1, self.battle_field.SWITCH_INDEX_OFFSET
+            )
 
         self.target.current_hp = 0
         self.assertIs(self.battle_field.switch_pokemon("opponent", 0), self.reserve)
@@ -97,8 +99,7 @@ class SnapTrapTests(unittest.TestCase):
 
         self.assertEqual(self.target.snap_trap_turns_remaining, 3)
         residual = next(
-            item for item in results
-            if item["action"]["type"] == "snap_trap_residual"
+            item for item in results if item["action"]["type"] == "snap_trap_residual"
         )
         self.assertEqual(
             residual["result"]["damage"],

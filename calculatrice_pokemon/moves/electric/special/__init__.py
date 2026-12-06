@@ -10,19 +10,14 @@ from .thunderbolt import Thunderbolt
 from .zap_cannon import ZapCannon
 
 __all__ = [
-	"ChargeBeam",
-	"Discharge",
-	"ElectroBall",
-	"Electroweb",
-	"ParabolicCharge",
-	"ShockWave",
-	"Thunder",
-	"ThunderShock",
-	"Thunderbolt",
-	"ZapCannon",
+    "ChargeBeam",
+    "Discharge",
+    "ElectroBall",
+    "Electroweb",
+    "ParabolicCharge",
+    "ShockWave",
+    "Thunder",
+    "ThunderShock",
+    "Thunderbolt",
+    "ZapCannon",
 ]
-from .discharge import Discharge
-from .electro_ball import ElectroBall
-from .thunder_shock import ThunderShock
-
-__all__ = ["Discharge", "ElectroBall", "ThunderShock"]
