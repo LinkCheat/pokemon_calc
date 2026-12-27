@@ -130,6 +130,7 @@ from .grass.status import (
     Synthesis,
     WorrySeed,
 )
+from .dragon.physical import DragonClaw
 
 __all__ = [
     "Tackle",
@@ -256,4 +257,5 @@ __all__ = [
     "Synthesis",
     "StrengthSap",
     "WorrySeed",
+    "DragonClaw",
 ]
