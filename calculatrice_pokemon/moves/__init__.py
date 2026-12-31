@@ -133,6 +133,7 @@ from .grass.status import (
 from .dragon.physical import DragonClaw, DragonTail
 from .dragon.special import DragonBreath, DracoMeteor
 from .dragon.status import DragonDance
+from .steel.physical import SteelWing
 
 __all__ = [
     "Tackle",
@@ -264,4 +265,5 @@ __all__ = [
     "DragonBreath",
     "DracoMeteor",
     "DragonDance",
+    "SteelWing",
 ]
