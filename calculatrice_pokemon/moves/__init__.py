@@ -134,6 +134,7 @@ from .dragon.physical import DragonClaw, DragonTail
 from .dragon.special import DragonBreath, DracoMeteor
 from .dragon.status import DragonDance
 from .steel.physical import MetalClaw, SteelWing
+from .steel.special import FlashCannon
 from .steel.status import IronDefense
 
 __all__ = [
@@ -268,5 +269,6 @@ __all__ = [
     "DragonDance",
     "SteelWing",
     "MetalClaw",
+    "FlashCannon",
     "IronDefense",
 ]
